@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../screens/settings_screen.dart'; 
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -37,10 +38,17 @@ class AppDrawer extends StatelessWidget {
             onTap: () => Navigator.pop(context),
           ),
           ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Ajustes'),
-            onTap: () => Navigator.pop(context),
-          ),
+            leading: const Icon(Icons.settings),
+            title: const Text('Ajustes'),
+            onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
+    );
+  },
+),
+
           ListTile(
             leading: Icon(Icons.info),
             title: Text('Acerca de la app'),
